@@ -1,0 +1,281 @@
+/* ============================================
+   Components — UI primitives
+   ============================================ */
+
+/* ---------- Nav ---------- */
+.nav {
+  position: sticky;
+  top: 0;
+  z-index: var(--z-nav);
+  padding-block: var(--space-4);
+  transition: backdrop-filter var(--duration-base) var(--ease-out),
+              background var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+
+.nav.is-stuck {
+  background: rgba(241, 236, 234, 0.78);
+  backdrop-filter: saturate(140%) blur(18px);
+  -webkit-backdrop-filter: saturate(140%) blur(18px);
+  box-shadow: 0 1px 0 rgba(0, 0, 0, 0.04);
+}
+
+.nav__bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  box-shadow: var(--shadow-sm);
+}
+
+.nav__brand {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  font-size: var(--fs-sm);
+  color: var(--color-ink);
+}
+.nav__brand-mark {
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  background: var(--color-ink);
+  color: #fff;
+  border-radius: 50%;
+}
+
+.nav__menu {
+  display: none;
+  gap: var(--space-1);
+}
+.nav__link {
+  padding: var(--space-2) var(--space-4);
+  border-radius: var(--radius-full);
+  color: var(--color-ink-muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  transition: color var(--duration-base) var(--ease-out),
+              background var(--duration-base) var(--ease-out);
+}
+.nav__link:hover,
+.nav__link.is-active {
+  color: var(--color-ink);
+  background: var(--color-surface-2);
+}
+
+.nav__cta {
+  display: none;
+}
+
+.nav__burger {
+  display: inline-grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: var(--radius-full);
+  border: 1px solid var(--color-border);
+  background: var(--color-surface);
+}
+.nav__burger span {
+  width: 16px;
+  height: 1.5px;
+  background: var(--color-ink);
+  position: relative;
+  display: block;
+}
+.nav__burger span::before,
+.nav__burger span::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  width: 16px;
+  height: 1.5px;
+  background: var(--color-ink);
+}
+.nav__burger span::before { top: -5px; }
+.nav__burger span::after  { top: 5px;  }
+
+@media (min-width: 900px) {
+  .nav__menu { display: inline-flex; }
+  .nav__cta  { display: inline-flex; }
+  .nav__burger { display: none; }
+}
+
+/* ---------- Drawer (mobile menu) ---------- */
+.drawer {
+  position: fixed;
+  inset: 0;
+  z-index: var(--z-drawer);
+  background: rgba(20, 20, 28, 0.5);
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity var(--duration-base) var(--ease-out);
+}
+.drawer.is-open { opacity: 1; pointer-events: auto; }
+.drawer__panel {
+  position: absolute;
+  inset: 12px 12px 12px auto;
+  width: min(360px, calc(100vw - 24px));
+  background: var(--color-surface);
+  border-radius: var(--radius-2xl);
+  padding: var(--space-6);
+  box-shadow: var(--shadow-xl);
+  transform: translateX(20px);
+  opacity: 0;
+  transition: transform var(--duration-slow) var(--ease-out),
+              opacity var(--duration-slow) var(--ease-out);
+}
+.drawer.is-open .drawer__panel { transform: translateX(0); opacity: 1; }
+.drawer__close {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+}
+.drawer__list {
+  display: grid;
+  gap: var(--space-1);
+  margin-top: var(--space-6);
+}
+.drawer__link {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-md);
+  color: var(--color-ink);
+  font-weight: 500;
+}
+.drawer__link:hover { background: var(--color-surface-2); }
+
+/* ---------- Pill / chip ---------- */
+.pill {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  padding: var(--space-2) var(--space-4);
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-full);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  color: var(--color-ink);
+  width: fit-content;
+}
+.pill--ghost {
+  background: rgba(255, 255, 255, 0.86);
+  backdrop-filter: blur(8px);
+}
+
+/* ---------- Card primitive ---------- */
+.card {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-xl);
+  padding: var(--space-6);
+  transition: transform var(--duration-base) var(--ease-out),
+              box-shadow var(--duration-base) var(--ease-out);
+}
+.card:hover {
+  transform: translateY(-4px);
+  box-shadow: var(--shadow-lg);
+}
+
+/* ---------- Image card with corner pill ---------- */
+.media-card {
+  position: relative;
+  border-radius: var(--radius-2xl);
+  overflow: hidden;
+  aspect-ratio: 4 / 5;
+  background: var(--color-surface-2);
+  isolation: isolate;
+}
+.media-card__img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 800ms var(--ease-out);
+}
+.media-card:hover .media-card__img { transform: scale(1.05); }
+
+.media-card__top {
+  position: absolute;
+  top: var(--space-4);
+  left: var(--space-4);
+  right: var(--space-4);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  z-index: 2;
+}
+.media-card__bottom {
+  position: absolute;
+  left: var(--space-5);
+  right: var(--space-5);
+  bottom: var(--space-5);
+  z-index: 2;
+  color: #fff;
+}
+.media-card__title {
+  font-family: var(--font-serif);
+  font-size: var(--fs-2xl);
+  font-weight: 500;
+  letter-spacing: -0.01em;
+  line-height: 1.05;
+  text-shadow: 0 2px 16px rgba(0, 0, 0, 0.35);
+}
+
+/* gradient bottom shade on dark variants */
+.media-card--shade::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg,
+    rgba(0, 0, 0, 0) 35%,
+    rgba(0, 0, 0, 0.55) 100%);
+  z-index: 1;
+}
+
+/* ---------- Floating SVG ribbon ---------- */
+.ribbon {
+  position: absolute;
+  pointer-events: none;
+  z-index: 1;
+}
+.ribbon svg {
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+}
+.ribbon__path { fill: none; }
+.ribbon__text {
+  font-family: var(--font-sans);
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.02em;
+  fill: #2b2230;
+}
+
+/* ---------- Floating chat / FAB ---------- */
+.fab {
+  position: fixed;
+  right: clamp(1rem, 3vw, 2rem);
+  bottom: clamp(1rem, 3vw, 2rem);
+  z-index: var(--z-fab);
+  display: inline-grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: var(--radius-full);
+  background: var(--color-ink);
+  color: #fff;
+  box-shadow: var(--shadow-lg);
+  transition: transform var(--duration-base) var(--ease-spring);
+}
+.fab:hover { transform: scale(1.06) rotate(-6deg); }

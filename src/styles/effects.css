@@ -1,0 +1,51 @@
+/* ============================================
+   Effects — animation utilities
+   ============================================ */
+
+/* ---------- Reveal on scroll ---------- */
+[data-reveal] {
+  opacity: 0;
+  transform: translateY(24px);
+  transition: opacity 700ms var(--ease-out),
+              transform 700ms var(--ease-out);
+  will-change: transform, opacity;
+}
+[data-reveal].is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+[data-reveal][data-delay='1'] { transition-delay: 80ms; }
+[data-reveal][data-delay='2'] { transition-delay: 160ms; }
+[data-reveal][data-delay='3'] { transition-delay: 240ms; }
+[data-reveal][data-delay='4'] { transition-delay: 320ms; }
+[data-reveal][data-delay='5'] { transition-delay: 400ms; }
+
+/* ---------- Ribbon rotation animation ---------- */
+@keyframes ribbon-spin {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+.ribbon--spin svg {
+  animation: ribbon-spin 30s linear infinite;
+  transform-origin: center;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ribbon--spin svg { animation: none; }
+}
+
+/* ---------- Floating bounce for avatars ---------- */
+@keyframes float-y {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-6px); }
+}
+.avatar-bubble {
+  animation: float-y 6s var(--ease-in-out) infinite;
+}
+.avatar-bubble:nth-child(2n) { animation-delay: -2s; }
+.avatar-bubble:nth-child(3n) { animation-delay: -4s; }
+
+@media (prefers-reduced-motion: reduce) {
+  .avatar-bubble { animation: none; }
+}

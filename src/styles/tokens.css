@@ -1,0 +1,121 @@
+/* ============================================
+   Design Tokens — Serenity Yoga
+   ============================================ */
+
+:root {
+  /* ---------- Color: Surface ---------- */
+  --color-bg: #f1ecea;          /* page warm-stone */
+  --color-surface: #ffffff;
+  --color-surface-2: #fbf7f5;   /* cream */
+  --color-surface-3: #f5efeb;   /* soft beige */
+  --color-ink-surface: #16161a; /* dark card */
+
+  /* ---------- Color: Ink ---------- */
+  --color-ink: #1a1a22;
+  --color-ink-muted: #5a5666;
+  --color-ink-subtle: #94909e;
+  --color-ink-on-dark: #f4f1ee;
+
+  /* ---------- Color: Brand (lavender) ---------- */
+  --color-brand-50:  #f6f1ff;
+  --color-brand-100: #ece2fb;
+  --color-brand-200: #dccdf6;
+  --color-brand-300: #c4adef;
+  --color-brand-400: #b69cdf;   /* primary */
+  --color-brand-500: #9c7fd1;
+  --color-brand-600: #7d63aa;
+  --color-brand-700: #5d4988;
+
+  /* ---------- Color: Accent (coral / peach ribbon) ---------- */
+  --color-accent-300: #ffc7a8;
+  --color-accent-400: #ffa982;
+  --color-accent-500: #f48a5e;
+
+  /* ---------- Color: Borders ---------- */
+  --color-border: #e6dfd9;
+  --color-border-strong: #d6cdc4;
+  --color-border-dark: #2a2a32;
+
+  /* ---------- Gradients ---------- */
+  --gradient-lavender: linear-gradient(135deg, #ece2fb 0%, #dccdf6 100%);
+  --gradient-coral:    linear-gradient(135deg, #ffc7a8 0%, #ffa982 100%);
+  --gradient-cream:    linear-gradient(180deg, #fbf7f5 0%, #f1ecea 100%);
+
+  /* ---------- Typography ---------- */
+  --font-sans: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  --font-serif: 'Fraunces', Georgia, 'Times New Roman', serif;
+
+  --fs-xs: clamp(0.75rem, 0.7rem + 0.2vw, 0.8rem);
+  --fs-sm: clamp(0.875rem, 0.82rem + 0.2vw, 0.92rem);
+  --fs-base: clamp(1rem, 0.95rem + 0.2vw, 1.05rem);
+  --fs-lg: clamp(1.125rem, 1rem + 0.4vw, 1.25rem);
+  --fs-xl: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  --fs-2xl: clamp(1.5rem, 1.3rem + 0.8vw, 1.875rem);
+  --fs-3xl: clamp(1.875rem, 1.5rem + 1.5vw, 2.5rem);
+  --fs-4xl: clamp(2.25rem, 1.8rem + 2.2vw, 3.5rem);
+  --fs-5xl: clamp(2.75rem, 2rem + 3vw, 4.5rem);
+
+  /* ---------- Spacing ---------- */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.25rem;
+  --space-6: 1.5rem;
+  --space-8: 2rem;
+  --space-10: 2.5rem;
+  --space-12: 3rem;
+  --space-16: 4rem;
+  --space-20: 5rem;
+  --space-24: 6rem;
+
+  --section-y: clamp(4rem, 8vw, 7rem);
+  --container-x: clamp(1rem, 4vw, 2rem);
+  --container-max: 1240px;
+
+  /* ---------- Radius ---------- */
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --radius-xl: 1.5rem;
+  --radius-2xl: 2rem;
+  --radius-3xl: 2.75rem;
+  --radius-full: 999px;
+
+  /* ---------- Shadow ---------- */
+  --shadow-sm: 0 1px 2px rgba(28, 22, 38, 0.04);
+  --shadow-md: 0 4px 14px rgba(28, 22, 38, 0.06), 0 1px 3px rgba(28, 22, 38, 0.04);
+  --shadow-lg: 0 18px 44px rgba(28, 22, 38, 0.09), 0 2px 6px rgba(28, 22, 38, 0.04);
+  --shadow-xl: 0 28px 70px rgba(28, 22, 38, 0.12);
+  --shadow-soft: 0 24px 60px rgba(124, 99, 170, 0.18);
+
+  /* ---------- Motion ---------- */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+
+  --duration-fast: 150ms;
+  --duration-base: 260ms;
+  --duration-slow: 460ms;
+
+  /* ---------- Z-index ---------- */
+  --z-nav: 50;
+  --z-drawer: 60;
+  --z-fab: 40;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  :root {
+    --duration-fast: 0ms;
+    --duration-base: 0ms;
+    --duration-slow: 0ms;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
